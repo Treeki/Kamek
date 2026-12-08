@@ -246,7 +246,7 @@ void loadIntoNSMBW() {
     // but also gains some of the time lost due to kamek binary injections
     *sFuncs->bcaCheck = 0x60000000;
     // we call __flush_cache to remove any stale instructions after writing to RAM
-    sFuncs->__flush_cache(sFuncs->myBackGround_PhaseMethod, 4);
+    sFuncs->__flush_cache(sFuncs->bcaCheck, 4);
 
     // modify myBackGround_PhaseMethod to load rels earlier & load the kamek binary
     u32 temp[20];
